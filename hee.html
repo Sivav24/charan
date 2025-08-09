@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Photo Memories – Raksha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* Base styles */
+    body {
+      margin: 0;
+      background: linear-gradient(120deg,#fceabb 0%,#f8b500 33%,#ec6566 66%,#445a72 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .container {
+      max-width: 100%;
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      margin: 1rem auto;
+      padding: 1rem;
+      box-shadow: 0 3px 10px rgba(51,51,80,0.12);
+      animation: fadeIn 0.8s ease forwards;
+      border: 2px solid #fcecba;
+      position: relative;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.98);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    h1 {
+      text-align: center;
+      color: #ec6566;
+      margin-bottom: 0.5rem;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+    .top > div {
+      color: #5f76a8;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    /* Gallery styles - mobile first */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-bottom: 1rem;
+    }
+    .gallery > div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .gallery img {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      max-height: 250px;
+      box-shadow: 0 3px 14px rgba(204, 102, 123, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      background: #fbfbfb;
+      border: 2px solid transparent;
+      outline-offset: 4px;
+      outline: none;
+    }
+    .gallery img:hover,
+    .gallery img:focus {
+      transform: scale(1.04);
+      box-shadow: 0 5px 20px rgba(248, 181, 0, 0.4);
+      border-color: #fcb9b9;
+    }
+    .caption {
+      margin-top: 0.4rem;
+      font-size: 1.03rem;
+      color: #b74160;
+      text-align: center;
+      font-style: italic;
+      user-select: text;
+      max-width: 220px;
+    }
+    /* Back button */
+    .back-btn {
+      display: block;
+      max-width: 200px;
+      margin: 2rem auto 0 auto;
+      padding: 0.75rem 1.5rem;
+      color: white;
+      background: linear-gradient(120deg, #ec6566 35%, #f8b500 80%);
+      border-radius: 14px;
+      text-align: center;
+      font-size: 1.1rem;
+      user-select: none;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 20px rgba(248, 181, 0, 0.5);
+      text-decoration: none;
+      transition: background 0.22s ease;
+    }
+    .back-btn:hover,
+    .back-btn:focus {
+      background: #f8b500;
+      color: #590000;
+      box-shadow: 0 5px 25px #f8b500;
+      outline: none;
+    }
+    /* Responsive adjustments */
+    @media (min-width: 480px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery img {
+        max-height: 220px;
+      }
+      .caption {
+        max-width: 180px;
+      }
+    }
+    @media (min-width: 768px) {
+      .container {
+        max-width: 900px;
+        padding: 2rem 2rem 2.5rem 2rem;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 2.4rem;
+      }
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+      .gallery img {
+        max-height: 260px;
+      }
+      .caption {
+        max-width: 220px;
+      }
+      .back-btn {
+        font-size: 1.2rem;
+        max-width: 220px;
+        padding: 0.85rem 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <h1>Memory Photo Gallery</h1>
+      <div>Your sweetest captured moments</div>
+    </div>
+    <div class="gallery">
+      <div>
+        <img src="n.jpg" alt="Childhood Memory" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="w.jpg" alt="Function Celebration" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="a.jpg" alt="Exploring" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="e.jpg" alt="Family Trip" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="d.jpg" alt="Festive Moments" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="b.jpg" alt="Raksha Bandhan" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="c.jpg" alt="Outdoor Fun" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="q.jpg" alt="Sibling Bond" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div>
+        <img src="v.jpg" alt="Holiday Joy" tabindex="0"/>
+        <div class="caption"></div>
+      </div>
+      <div style="position:relative;">
+        <img src="n.jpg" alt="Sticker Decor" tabindex="0"/>
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/005/565/966/small/ cute-boy-girl-sticker.png"
+             alt="Sticker" style="position:absolute; bottom:6px; right:8px; width:36px; opacity: 0.9; pointer-events:none;" />
+        <div class="caption">With Rakhi sticker</div>
+      </div>
+    </div>
+    <a href="index.html" class="back-btn" aria-label="Back to Memories Slider">&larr; Go Back</a>
+  </div>
+</body>
+</html>

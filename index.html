@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+    <header>
+  <h1>Raksha Bandhan Memories</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="hee.html">Gallery</a>
+  </nav>
+</header>
+<head>
+  <meta charset="UTF-8" />
+  <title>Memories & Thanks – Raksha Bandhan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* --- Animated Gradient BG --- */
+    @keyframes gradientBackground {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    body {
+      margin:0;
+      font-family:'Segoe UI', Arial,sans-serif;
+      background:linear-gradient(-45deg,#fceabb,#f8b500,#ec3b66,#445a72);
+      background-size:400% 400%;
+      animation:gradientBackground 20s ease infinite;
+      color:#23395d;
+      overflow-x:hidden;
+      user-select:none;
+      position:relative;
+    }
+    header {
+  background:rgba(255,255,255,0.9);
+  padding:0.8rem 1.2rem;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky; top:0; z-index:1000;
+}
+header h1 {
+  font-size:1.4rem;
+  font-weight:700;
+  color:#ec3b66;
+}
+nav a {
+  color:#23395d;
+  text-decoration:none;
+  margin:0 0.8rem;
+  font-weight:500;
+}
+nav a:hover { color:#ec3b66; }
+    /* --- Confetti Decorations --- */
+    .confetti { pointer-events: none; position: absolute; width: 100%; height: 100%; top:0; left:0; z-index: 9;}
+    .confetti span {
+      position:absolute; width:18px; height:18px; border-radius:50%; opacity:.8;
+      animation: pop 3s infinite alternate ease-in-out;
+      filter: drop-shadow(0 1px 4px #ec3b66bb);
+    }
+    /* top/bottom sides */
+    .confetti .c1 {top:18px;left:24px;background:#ec3b66;}
+    .confetti .c2 {top:20px;right:44px;background:#f8b500;}
+    .confetti .c3 {top:8px;left:170px;background:#38a3a5;}
+    .confetti .c4 {bottom:38px;right:14px;background:#4361ee;}
+    .confetti .c5 {bottom:18px;left:32px;background:#ff715b;}
+    .confetti .c6 {bottom:10px;left:160px;background:#7ac7c4;}
+    .confetti .c7 {top:53%;left:-8px;background:#ffdada;}
+    .confetti .c8 {top:72%;right:-8px;background:#f07167;}
+    .confetti .c9 {top:19%;right:8px;background:#ffeaea;}
+    .confetti .c10 {bottom:32%;left:-8px;background:#fceabb;}
+    @keyframes pop { 0%{transform:scale(1);} 50%{transform:scale(1.3);} 100%{transform:scale(1);} }
+
+    /* --- Floating Balloons --- */
+    .balloon {
+      position: fixed; bottom: -150px;
+      width: 54px; height: 72px; border-radius:50% 55% 53% 51%/66% 67% 32% 34%;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.12));
+      opacity:.8;
+      animation-name: floatBalloon;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite; animation-direction: alternate;
+      z-index: 6; pointer-events:none;
+      --string-color: #333;
+    }
+    .balloon::after {
+      content:'';
+      position: absolute; bottom: -30px; left: 50%;
+      width: 2px; height: 32px; background: var(--string-color);
+      transform: translateX(-50%);
+      border-radius: 2px;
+      opacity:.7;
+    }
+    @keyframes floatBalloon {
+      0%   {transform:translateY(0) translateX(0);}
+      100% {transform:translateY(-280px) translateX(10px);}
+    }
+    .balloon.red    { background: #ec3b66; left: 10%; animation-duration: 5.5s; }
+    .balloon.yellow { background: #f8b500; left: 20%; animation-duration: 6s; animation-delay: .8s;}
+    .balloon.blue   { background: #4361ee; left: 35%; animation-duration: 7s; animation-delay: .3s;}
+    .balloon.green  { background: #38a3a5; left: 60%; animation-duration: 6s; animation-delay: 1.2s;}
+    .balloon.pink   { background: #ff715b; left: 80%; animation-duration: 5.8s; animation-delay: .6s;}
+    @media (max-width:650px){
+      .balloon{width:35px;height:42px;}
+      .confetti span{width:13px;height:13px;}
+    }
+
+    /* --- Decorative Stickers --- */
+    .sticker {
+      position: absolute; z-index: 12; width: 60px; user-select: none;
+      filter: drop-shadow(0 2px 3px #445a72bb);
+      animation: floatSticker 4s ease-in-out infinite alternate;
+    }
+    .sticker1 {top: 110px; left: -36px; animation-delay: 0s;}
+    .sticker2 {top: 240px; right: -30px; animation-delay: .5s;}
+    @keyframes floatSticker {0%{transform:translateY(0);} 100%{transform:translateY(-18px);}}
+
+    /* --- Responsive Layout --- */
+    .container {
+      max-width:780px; margin: 3rem auto 4rem;
+      background:rgba(255,255,255,0.98);
+      border-radius:28px;
+      box-shadow:0 8px 32px rgba(80,30,30,.09);
+      padding:2.2rem 1.4rem 3.2rem;
+      animation:fadeIn 1.4s;
+      position:relative; overflow:hidden;
+      border:8px solid transparent; z-index:10;
+    }
+    @keyframes fadeIn { from{opacity:0;transform:scale(.95);} to{opacity:1;} }
+
+    .header{ text-align:center; position:relative; z-index:10;}
+    .thankyou-gif {
+      display:block; margin:0 auto 1rem auto; width:140px;height:auto;
+      border-radius:16px; border:2px solid #ffeaea; background:#fff;
+      box-shadow:0 2px 10px #ec3b6644;
+    }
+
+    .greeting {
+      font-size:1.1rem; background:#ffdada; border-radius:9px;
+      box-shadow:0 2px 11px #ec3b6611; padding:1.1rem 1rem; margin:1rem 0 2rem 0;
+      text-align:center; animation:fadeIn 2s;
+      user-select:text; z-index:11; position:relative;
+    }
+
+    /* --- Slider Styles --- */
+    .slider {
+      position:relative; max-width:600px; margin:2rem auto 1rem;
+      overflow:hidden; border-radius:16px;
+      box-shadow: 0 4px 25px #23395d22; background: #fff;
+      z-index: 13;
+    }
+    .slides {
+      display:flex; transition:transform 0.5s cubic-bezier(.6,.2,.5,1); will-change:transform;
+    }
+    .slide {
+      min-width:100%; box-sizing:border-box; cursor:pointer;
+      perspective:1200px; position:relative; height:300px;
+      z-index:2; display:flex; align-items:center; justify-content:center;
+    }
+    /* Alternate slide backgrounds with glow */
+    .slide:nth-child(odd) .card {
+      background:#fff7e6; box-shadow:0 6px 40px #f8b50055, 0 0 0 5px #f8b50033;
+    }
+    .slide:nth-child(even) .card {
+      background:#ffeaea; box-shadow:0 6px 40px #ec3b6666, 0 0 0 5px #ec3b6633;
+    }
+
+    /* --- Card Flip --- */
+    .card {
+      width:100%; height:100%; position:relative;
+      transform-style:preserve-3d; transition:transform .8s cubic-bezier(.8,.2,.5,1);
+      border-radius:14px; overflow:hidden; user-select:none; background:#fff;
+      box-shadow:0 4px 14px #ec3b6622;
+    }
+    .card.flipped { transform:rotateY(180deg);}
+    .card-front,.card-back{
+      position:absolute;width:100%;height:100%;backface-visibility:hidden;
+      padding:0;margin:0;border-radius:14px;user-select:none;
+      display:flex;flex-direction:column;
+    }
+    .card-front img {
+      width:100%;height:300px;object-fit:cover;
+      border-top-left-radius:14px; border-top-right-radius:14px;
+      transition:transform .7s;
+      display:block; box-shadow:0 2px 10px #f8b50038;
+    }
+    .slide:hover .card-front img {transform:scale(1.05) rotate(-3deg);}
+    .caption-front {
+      text-align:center; color:#f8b500; background:#fff7e6;
+      font-size:1.1rem; padding:.8rem .4rem;
+      border-bottom-left-radius:12px; border-bottom-right-radius:12px;
+      font-style:italic; letter-spacing:.7px;
+      border-top:1px solid #fff4db;
+    }
+    .card-back {
+      background: #ec3b66;
+      color: white;
+      transform: rotateY(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem; font-size: 1rem; text-align: center;
+      box-shadow:inset 0 2px 12px #ec3b6655;
+    }
+
+    /* --- Slider Navigation and Dots --- */
+    .prev, .next {
+      position:absolute; top:50%; transform:translateY(-50%);
+      color:#fff;
+      background:linear-gradient(145deg,#ec3b66,#f8b500);
+      border:none;font-size:2.2rem;border-radius:50%;
+      width:44px;height:44px;cursor:pointer;z-index:30;
+      outline:none;box-shadow:0 4px 14px #ec3b6620,inset 0 -2px 6px #fff5;
+      transition:background .22s,transform .18s;
+      display:flex;align-items:center;justify-content:center;text-shadow:0 2px 6px #3332;
+    }
+    .prev:hover, .next:hover { background:#f8b500;color:#333;transform:translateY(-50%) scale(1.08);box-shadow:0 7px 21px #f8b50055;}
+    .prev {left:12px;}
+    .next {right:12px;}
+    .dots {
+      text-align:center; margin-top:1.2rem; position:relative; z-index:31; user-select:none;
+    }
+    .dot {
+      display:inline-block;width:15px;height:15px;margin:0 8px;
+      background:#f8b500cc;border-radius:50%;cursor:pointer;
+      transition:background .26s,transform .22s; box-shadow:0 1px 6px #ec3b6622;
+    }
+    .dot.active {
+      background:#ec3b66; box-shadow:0 2px 14px #ec3b6688,0 0 8px #ec3b66aa;
+    }
+    .dot:hover {
+      transform: scale(1.25) translateY(-3px);
+      background: #f8b500ff; box-shadow: 0 4px 18px #f8b50044;
+    }
+
+    /* --- Lightbox --- */
+    #lightbox {
+      position:fixed;top:0;left:0;width:100vw;height:100vh;
+      background:rgba(0,0,0,0.85);display:none;
+      justify-content:center;align-items:center;
+      z-index:9999;user-select:none;animation:fadeIn .85s;
+    }
+    #lightbox img {
+      max-width:90vw; max-height:80vh; border-radius:16px;
+      box-shadow:0 8px 32px #ec3b668f; background:#fff;
+      animation:zoomIn 0.43s;
+    }
+    @keyframes zoomIn {0%{transform:scale(.92);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+    #lightbox .close-btn {
+      position:absolute;top:2rem;right:2rem;
+      background:#ec3b66;color:white;font-size:2.4rem;font-weight:bold;
+      border:none;border-radius:50%;width:48px;height:48px;cursor:pointer;
+      box-shadow:0 2px 8px #ec3b669f;transition:background .23s;
+    }
+    #lightbox .close-btn:hover {background: #f8b500; color: #333;}
+
+    /* --- Toast popup for slide actions --- */
+    .toast {
+      position:fixed; bottom:-80px; left:50%; transform:translateX(-50%);
+      background:linear-gradient(120deg,#ffedad 40%,#f8b500 80%);
+      color:#ec3b66; font-size:1.03rem; font-weight:bold; border-radius:14px;
+      box-shadow:0 6px 22px #ec3b661a; padding:.9rem 1.7rem; letter-spacing:.6px;
+      opacity:0; transition:.22s;
+      z-index:12000;
+    }
+    .toast.show {
+      bottom:38px; opacity:.92;
+      animation:pop .7s;
+    }
+
+    /* Responsive */
+    @media (max-width:650px){
+      .container{max-width:98vw;}
+      .slider{max-width:96vw;}
+      .slide{height:210px;}
+      .card-front img{height:140px;}
+      .caption-front{font-size:.98rem;}
+      .prev,.next{width:36px;height:36px;font-size:1.4rem;}
+      .thankyou-gif{width:80px;}
+      .sticker{width:36px;}
+      #lightbox .close-btn{width:38px;height:38px;font-size:1.5rem;}
+      #lightbox img{max-width:95vw;}
+      .gallery img{border-radius:10px;}
+    }
+  </style>
+</head>
+
+<body ontouchstart="">
+  <!-- Festive balloons -->
+  <div class="balloon red"></div>
+  <div class="balloon yellow"></div>
+  <div class="balloon blue"></div>
+  <div class="balloon green"></div>
+  <div class="balloon pink"></div>
+
+  <div class="container" aria-label="Raksha Bandhan memories and greetings page">
+
+    <!-- Confetti border decoration -->
+    <div class="confetti">
+      <span class="c1"></span><span class="c2"></span><span class="c3"></span>
+      <span class="c4"></span><span class="c5"></span><span class="c6"></span>
+      <span class="c7"></span><span class="c8"></span>
+      <span class="c9"></span><span class="c10"></span>
+    </div>
+    <!-- Decorative stickers -->
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/005/565/966/small_2x/cute-happy-boy-and-girl-cartoon-free-vector.jpg" alt="Sticker" class="sticker sticker1" aria-hidden="true" />
+    <img src="https://static.vecteezy.com/system/resources/thumbnails/005/565/966/small_2x/cute-happy-boy-and-girl-cartoon-free-vector.jpg" alt="Sticker" class="sticker sticker2" aria-hidden="true" />
+
+    <div class="header">
+      <img src="https://dl.glitter-graphics.com/pub/3677/3677297wp09v0cspn.gif" alt="Thank You!" class="thankyou-gif" />
+    </div>
+    <div class="greeting">
+      This Raksha Bandhan, I want to thank you for being my greatest support,<br>
+      source of laughter, and co-coder of life's adventures.<br>
+
+    </div>
+
+    <!-- Slider with images and cards -->
+    <div class="slider" aria-label="Memories image slider">
+      <div class="slides" id="slides"></div>
+      <button class="prev" id="prevBtn" aria-label="Previous memory">&#x276E;</button>
+      <button class="next" id="nextBtn" aria-label="Next memory">&#x276F;</button>
+    </div>
+
+
+
+    <div class="dots" id="dots" aria-label="Memory slide navigation dots"></div>
+    <div class="footer">Yours Chintu</div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged memory image">
+    <button class="close-btn" aria-label="Close lightbox">&times;</button>
+    <img src="" alt="Enlarged memory" />
+  </div>
+
+  <!-- Toast popup -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Your slide data (update images for your folder)
+    const slidesData = [
+      { src: "n.jpg", caption: 'Our childhood fun moments', backText: 'Remembering all the laughter and games we shared as kids.' },
+      { src: "w.jpg", caption: 'Function celebration together', backText: 'Those victorious moments after tough exams and projects!' },
+      { src: "e.jpg", caption: 'Family trip snapshot', backText: 'Exploring new places with family, making lifelong memories.' }
+    ];
+
+    const slidesContainer = document.getElementById('slides');
+    const dotsContainer = document.getElementById('dots');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const toast = document.getElementById('toast');
+    let currentIndex = 0;
+
+    // Build slider
+    slidesData.forEach((slide, index) => {
+      const slideDiv = document.createElement('div');
+      slideDiv.classList.add('slide');
+      const cardDiv = document.createElement('div'); cardDiv.classList.add('card');
+      const cardFront = document.createElement('div'); cardFront.classList.add('card-front');
+      cardFront.setAttribute('aria-label', slide.caption);
+      const img = document.createElement('img');
+      img.src = slide.src; img.alt = slide.caption; img.tabIndex = 0;
+      const caption = document.createElement('div'); caption.className='caption-front'; caption.textContent=slide.caption;
+      cardFront.appendChild(img); cardFront.appendChild(caption);
+      const cardBack = document.createElement('div'); cardBack.classList.add('card-back'); cardBack.textContent=slide.backText;
+      cardDiv.appendChild(cardFront); cardDiv.appendChild(cardBack);
+      slideDiv.appendChild(cardDiv); slidesContainer.appendChild(slideDiv);
+
+      // Card flip + toast popup
+      cardDiv.addEventListener('click', () => {
+        cardDiv.classList.toggle('flipped');
+        showToast("Memory Flipped: " + slide.caption);
+      });
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(slide.src, slide.caption);
+      });
+      img.addEventListener('keydown', (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(slide.src, slide.caption);
+        }
+      });
+    });
+
+    // Dots navigation
+    slidesData.forEach((_, idx) => {
+      const dot = document.createElement('span');
+      dot.classList.add('dot');
+      dot.setAttribute('role','button');
+      dot.setAttribute('tabindex',0);
+      dot.setAttribute('aria-label','Go to slide '+(idx+1));
+      dot.dataset.index = idx;
+      dotsContainer.appendChild(dot);
+      dot.addEventListener('click', () => showSlide(idx));
+      dot.addEventListener('keydown', (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          showSlide(idx);
+        }
+      });
+    });
+
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      if(index < 0) index = slides.length - 1;
+      if(index >= slides.length) index = 0;
+      slides[currentIndex].classList.remove('active');
+      const card = slides[currentIndex].querySelector('.card');
+      if(card.classList.contains('flipped')) card.classList.remove('flipped');
+      dotsContainer.children[currentIndex].classList.remove('active');
+      currentIndex = index;
+      slides[currentIndex].classList.add('active');
+      dotsContainer.children[currentIndex].classList.add('active');
+      slidesContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+    prevBtn.onclick = () => { showSlide(currentIndex - 1); showToast("Previous Slide"); }
+    nextBtn.onclick = () => { showSlide(currentIndex + 1); showToast("Next Slide"); }
+
+    document.addEventListener('keydown', (e) => {
+      if(document.activeElement.tagName.toLowerCase() === 'input') return;
+      switch(e.key) {
+        case 'ArrowLeft': showSlide(currentIndex - 1); break;
+        case 'ArrowRight': showSlide(currentIndex + 1); break;
+        case 'Escape': closeLightbox(); break;
+      }
+    });
+
+    // Mobile touch/swipe support
+    let startX = null;
+    slidesContainer.addEventListener('touchstart', function(e){
+      if(e.touches.length===1) startX = e.touches[0].clientX;
+    });
+    slidesContainer.addEventListener('touchend', function(e){
+      if(startX !== null && e.changedTouches.length===1) {
+        let dx = e.changedTouches[0].clientX - startX;
+        if(dx > 50) showSlide(currentIndex - 1);
+        else if(dx < -50) showSlide(currentIndex + 1);
+        startX = null;
+      }
+    });
+
+    // Lightbox code
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const closeBtn = lightbox.querySelector('.close-btn');
+    function openLightbox(src, alt) {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = src; lightboxImg.alt = alt;
+      showToast("Viewing: " + alt);
+    }
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+    }
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) closeLightbox();
+    });
+
+    // Toast popup for actions
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 970);
+    }
+
+    // Start on first slide
+    showSlide(0);
+  </script>
+</body>
+</html>
